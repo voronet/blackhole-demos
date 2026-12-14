@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Capability Demo – Simulation Launcher</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Optional SEO meta -->
+    <meta name="description"
+          content="A showcase of AI‑generated interactive black‑hole simulations. All code is generated locally on Voronet.net servers.">
+
+    <!-- Google Font (feel free to change) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        /* ==== Global Styles ==== */
+        :root {
+            --primary: #0d1117;      /* dark background (GitHub dark)   */
+            --card-bg: #161b22;
+            --accent: #58a6ff;       /* link / button colour            */
+            --text-primary: #c9d1d9;
+            --text-muted: #8b949e;
+            --border-radius: 0.75rem;
+        }
+
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body {
+            font-family: 'Roboto', system-ui, sans-serif;
+            background-color: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a { text-decoration:none; color:inherit; }
+        h1, h2, h3 { font-weight:500; }
+
+        header {
+            padding: 2rem 1rem;
+            text-align:center;
+            background: linear-gradient(135deg, #0d1117, #161b22);
+        }
+        header h1 { font-size:2.4rem; margin-bottom:.5rem; }
+        header p   { color: var(--text-muted); }
+
+        main {
+            flex: 1;
+            width: min(1200px, 95%);
+            margin: 2rem auto;
+        }
+
+        /* ==== Grid of simulation cards ==== */
+        .simulations-grid {
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap:1.5rem;
+        }
+        .simulation-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow:hidden;
+            box-shadow:0 2px 6px rgba(0,0,0,.3);
+            display:flex;
+            flex-direction:column;
+            transition:transform .15s ease-in-out;
+        }
+        .simulation-card:hover {
+            transform:translateY(-4px);
+        }
+
+        .thumb {
+            width:100%;
+            height:150px;
+            background:#21262d url('data:image/svg+xml;charset=UTF-8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><text x=%2250%25%22 y=%2255%25%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%237b848e%22>Thumbnail</text></svg>') center/cover no-repeat;
+        }
+
+        .card-body {
+            flex:1;
+            padding:1rem;
+            display:flex;
+            flex-direction:column;
+            gap:.5rem;
+        }
+        .card-body h3 { font-size:1.25rem; margin-bottom:.25rem; }
+        .card-body p  { flex-grow:1; color: var(--text-muted); font-size:.95rem; }
+
+        .launch-btn {
+            display:inline-block;
+            text-align:center;
+            background-color: var(--accent);
+            color:#fff;
+            padding:.6rem 1rem;
+            border-radius:0.4rem;
+            font-weight:500;
+            transition:background .2s ease;
+        }
+        .launch-btn:hover,
+        .launch-btn:focus {
+            background-color:#539bf5;
+        }
+
+        /* ==== Info Section ==== */
+        #info-section {
+            margin-top:3rem;
+            padding:.75rem 1rem;
+            background:rgba(0,0,0,.2);
+            border-left:4px solid var(--accent);
+            border-radius:var(--border-radius);
+        }
+        #info-section h2 { font-size:1.5rem; margin-bottom:.5rem; }
+
+        footer {
+            text-align:center;
+            padding:1rem;
+            font-size:.85rem;
+            color: var(--text-muted);
+            background:rgba(0,0,0,.15);
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <h1>AI Capability Demonstration – Simulations Launcher</h1>
+    <p>Select a simulation to explore interactive black‑hole visualisations generated locally on Voronet.net.</p>
+</header>
+
+<main>
+    <!-- ==== Simulation Cards Grid ==== -->
+    <section class="simulations-grid">
+
+        <!-- ====== 1️⃣ Black Hole Orbit Simulator ====== -->
+        <article class="simulation-card">
+            <div class="thumb" aria-hidden="true"></div>   <!-- Replace with a real thumbnail if you have one -->
+
+            <div class="card-body">
+                <h3>Black Hole Orbit Simulator</h3>
+                <p>
+                    An interactive 3‑D view of a black hole with an optional accretion disk.
+                    Use the mouse (or touch) to orbit around the event horizon, zoom in/out,
+                    and toggle the surrounding disk. Generated from a single natural‑language prompt.
+                </p>
+                <!-- The link points to the simulation page -->
+                <a class="launch-btn" href="blackhole1.html">Launch Simulation</a>
+            </div>
+        </article>
+
+        <!-- ====== Add more simulations below (copy & edit) ======
+        <article class="simulation-card">
+            <div class="thumb"></div>
+            <div class="card-body">
+                <h3>Simulation Title</h3>
+                <p>Short description of what the simulation does and its capabilities.</p>
+                <a class="launch-btn" href="/path-to-simulation.html">Launch Simulation</a>
+            </div>
+        </article>
+        -->
+
+    </section>
+
+    <!-- ==== Information / Disclaimer Section ==== -->
+    <section id="info-section">
+        <h2>About This Site</h2>
+        <p>
+            All of the source code, assets and HTML pages displayed on this domain are
+            generated locally by AI models running on <strong>voronet.net</strong> servers.
+            The purpose of this site is to demonstrate the current capabilities of those
+            models for producing fully functional, interactive web applications without any
+            human‑written code.
+        </p>
+        <p>
+            New simulations will be added regularly as new prompts are processed. Feel free
+            to explore the existing demos and see how AI can turn a textual description into
+            an immersive browser experience.
+        </p>
+    </section>
+</main>
+
+<footer>
+    © 2026 Voronet.net – AI‑Generated Content Demonstration<br>
+    <a href="mailto:info@voronet.net" style="color:var(--accent);">Contact Us</a>
+</footer>
+</body>
+</html>
