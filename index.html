@@ -70,11 +70,21 @@
             transform:translateY(-4px);
         }
 
-        .thumb {
-            width:100%;
-            height:150px;
-            background:#21262d url('data:image/svg+xml;charset=UTF-8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><text x=%2250%25%22 y=%2255%25%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%237b848e%22>Thumbnail</text></svg>') center/cover no-repeat;
-        }
+
+.thumb {
+    width: 100%;
+    height: 150px;                 /* same height you used before */
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    background-color: #21262d;     /* fallback colour if image fails to load */
+}
+        /* New rule – style the <img> that lives inside .thumb */
+.thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;             /* fill, keep aspect ratio, crop excess */
+    display: block;
+}
 
         .card-body {
             flex:1;
@@ -124,7 +134,7 @@
 <body>
 <header>
     <h1>AI Capability Demonstration – Simulations Launcher</h1>
-    <p>Select a simulation to explore interactive black‑hole visualisations generated locally on Voronet.net.</p>
+    <p>Select a simulation to explore interactive black‑hole visualisations generated locally on voronet.net.</p>
 </header>
 
 <main>
@@ -132,20 +142,50 @@
     <section class="simulations-grid">
 
         <!-- ====== 1️⃣ Black Hole Orbit Simulator ====== -->
-        <article class="simulation-card">
-            <div class="thumb" aria-hidden="true"></div>   <!-- Replace with a real thumbnail if you have one -->
+<article class="simulation-card">
+    <!-- 1️⃣ Thumbnail -->
+    <div class="thumb">
+        <img src="assets/thumbnails/blackhole1.png"
+             alt="Black hole with accretion disk – orbit simulator preview"
+             loading="lazy">
+    </div>
 
-            <div class="card-body">
-                <h3>Black Hole Orbit Simulator</h3>
-                <p>
-                    An interactive 3‑D view of a black hole with an optional accretion disk.
-                    Use the mouse (or touch) to orbit around the event horizon, zoom in/out,
-                    and toggle the surrounding disk. Generated from a single natural‑language prompt.
-                </p>
-                <!-- The link points to the simulation page -->
-                <a class="launch-btn" href="blackhole1.html">Launch Simulation</a>
-            </div>
-        </article>
+    <!-- 2️⃣ Card body (title, description, button) -->
+    <div class="card-body">
+        <h3>Black Hole Orbit Simulator</h3>
+        <p>
+            An interactive 3‑D view of a black hole with an optional accretion disk.
+            Use the mouse (or touch) to orbit around the event horizon, zoom in/out,
+            and toggle the surrounding disk. Generated from a single natural‑language prompt.
+            Warning: This is resource intensive. Drop resolution if performance is poor.
+        </p>
+        <a class="launch-btn" href="blackhole1.html">Launch Simulation</a>
+    </div>
+</article>
+
+
+<article class="simulation-card">
+    <!-- 1️⃣ Thumbnail -->
+    <div class="thumb">
+        <img src="assets/thumbnails/blackhole2.png"
+             alt="Drop Space probe into black hole orbit – orbit simulator preview"
+             loading="lazy">
+    </div>
+
+    <!-- 2️⃣ Card body (title, description, button) -->
+    <div class="card-body">
+        <h3>Black Hole Probe Launch Simulator</h3>
+        <p>
+            You are a space probe sent to study a black hole. Explore the region around the event horizon and observe the effects of extreme gravity.
+            Controls: Left, Right, Up, Down to change your ship's orientation. W for forward thrust, S for reverse thrust, A/D for Pitch/yaw. Spacebar to pause time.
+            It is highly advisable to use the NAV overlay to see where you are going. At relativistic speeds, light from the stars surrounding you will bend in ways that will make you disoriented.
+            This simulation shows the effects of gravitational lensing and time dilation as you approach the black hole.
+            Warning: This is resource intensive. Drop resolution if performance is poor.
+        </p>
+        <a class="launch-btn" href="blackhole1.html">Launch Simulation</a>
+    </div>
+</article>
+
 
         <!-- ====== Add more simulations below (copy & edit) ======
         <article class="simulation-card">
