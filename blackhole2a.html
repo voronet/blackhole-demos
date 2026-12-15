@@ -1554,6 +1554,33 @@ function drawMap(){
     mctx.fill();
   }
 
+  /* ---- heading + velocity vectors ---- */
+  const hdgCol = 'rgba(255,255,255,0.95)', velCol = 'rgba(110,255,140,0.95)';
+  const arrow = (dir, len, color) => {
+    const tip = V.add(p, V.mul(dir, len));
+    const a = projPt(cam, p), b = projPt(cam, tip);
+    if (!a || !b) return;
+    drawSeg(cam, p, tip, color, Math.max(1.5, dpr * 1.5));
+    const ang = Math.atan2(b[1]-a[1], b[0]-a[0]), hd = dpr * 6;
+    mctx.fillStyle = color;
+    mctx.beginPath();
+    mctx.moveTo(b[0], b[1]);
+    mctx.lineTo(b[0] - hd*Math.cos(ang-0.45), b[1] - hd*Math.sin(ang-0.45));
+    mctx.lineTo(b[0] - hd*Math.cos(ang+0.45), b[1] - hd*Math.sin(ang+0.45));
+    mctx.fill();
+  };
+  const speed = V.len(probe.v);
+  /* velocity length grows with speed, within limits so it stays readable */
+  if (speed > 1e-6) arrow(V.norm(probe.v), viewDist * clamp(speed * 1.6, 0.12, 0.55), velCol);
+  arrow(V.norm(qRot(probe.q, [0,0,-1])), viewDist * 0.3, hdgCol);
+
+  mctx.textAlign = 'left';
+  mctx.font = Math.round(dpr*7.5) + 'px ui-monospace,monospace';
+  mctx.fillStyle = hdgCol;
+  mctx.fillText('HDG', dpr*9, dpr*27);
+  mctx.fillStyle = velCol;
+  mctx.fillText('VEL', dpr*9, dpr*38);
+
   /* distance text */
   mctx.fillStyle = 'rgba(232,226,212,0.75)';
   mctx.font = (Math.round(dpr*8.5)) + 'px ui-monospace,monospace';
